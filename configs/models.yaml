@@ -1,0 +1,23 @@
+llm:
+  provider: google_genai
+  reasoning_model: gemini-2.5-pro
+  fast_model: gemini-2.5-flash
+  embedding_model: text-embedding-004
+  temperature: 0.1
+
+computer_vision:
+  default_profile: cpu_onnx
+  supported_profiles:
+    - cpu_onnx
+    - gpu_pytorch
+    - edge_tensorrt
+  object_classes:
+    - person
+    - vehicle
+    - building
+    - infrastructure
+
+georeferencing:
+  target_mean_positional_error_m: 10.0
+  prefer_navic_constellation: true
+  never_label_fallback_as_navic: true

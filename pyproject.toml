@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disaster-x"
+version = "0.1.0"
+description = "DISASTER-X: Chennai-Focused Agentic Generative AI Disaster Intelligence and NavIC Georeferencing Framework"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "sqlalchemy>=2.0.35",
+    "aiosqlite>=0.20.0",
+    "alembic>=1.13.3",
+    "PyJWT>=2.9.0",
+    "PyYAML>=6.0.2",
+    "python-multipart>=0.0.12",
+    "httpx>=0.27.2",
+    "firebase-admin>=6.6.0",
+    "google-genai>=0.6.0",
+    "earthengine-api>=1.1.0",
+    "numpy>=2.0.0",
+    "pillow>=10.0.0",
+    "shapely>=2.0.6",
+    "pyproj>=3.7.0",
+    "scikit-learn>=1.5.0",
+    "opencv-python-headless>=4.10.0.84",
+]
+
+[project.optional-dependencies]
+postgres = [
+    "asyncpg>=0.29.0",
+    "psycopg[binary]>=3.2.0",
+    "geoalchemy2>=0.15.2",
+    "pgvector>=0.3.5",
+]
+geo = [
+    "shapely>=2.0.6",
+    "pyproj>=3.7.0",
+    "geopandas>=1.0.1",
+    "rasterio>=1.4.0",
+    "networkx>=3.3",
+    "earthengine-api>=1.1.0",
+]
+cv = [
+    "numpy>=1.26.4",
+    "opencv-python-headless>=4.10.0.84",
+    "onnxruntime>=1.19.2",
+    "ultralytics>=8.3.0",
+    "torch>=2.4.0",
+]
+agents = [
+    "langgraph>=0.2.35",
+    "langchain-core>=0.3.10",
+    "google-genai>=0.6.0",
+]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.9",
+    "bandit>=1.7.10",
+    "pip-audit>=2.7.3",
+]
+
+[tool.setuptools.packages.find]
+where = [".", "backend"]
+include = ["app*", "disaster_ai*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "backend"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S", "UP"]
+ignore = ["S101"]

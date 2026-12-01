@@ -1,0 +1,70 @@
+# DISASTER-X Phase 3 Model Training Configurations
+# Separates lightweight CPU baseline configs from GPU deep-learning profiles.
+
+flood_detection:
+  task: semantic_segmentation
+  baseline_architecture: random_forest_sar_ndwi
+  deep_architecture: unet_resnet34
+  datasets_allowed:
+    - chennai_gee_sentinel
+    - intl_floodnet_uav
+  hyperparameters:
+    n_estimators: 120
+    max_depth: 14
+    sar_threshold_db: -16.0
+    random_state: 42
+  gpu_profile:
+    platform: google_colab_or_cloud_gpu
+    batch_size: 16
+    epochs: 40
+    learning_rate: 0.0003
+
+building_damage:
+  task: pre_post_damage_classification
+  baseline_architecture: siamese_feature_diff_rf
+  deep_architecture: siamese_unet_or_yolo_bda
+  classes:
+    - no_damage
+    - minor_damage
+    - major_damage
+    - destroyed
+  datasets_allowed:
+    - intl_xbd_xview2
+    - intl_bright_multimodal
+  hyperparameters:
+    n_estimators: 150
+    max_depth: 16
+    random_state: 42
+
+road_damage:
+  task: road_damage_detection_and_classification
+  baseline_architecture: multiscale_gradient_rf_detector
+  deep_architecture: yolov8_rdd2022
+  classes:
+    - intact
+    - D00_longitudinal_crack
+    - D10_transverse_crack
+    - D20_alligator_crack
+    - D40_pothole
+    - flooded_impassable
+  datasets_allowed:
+    - intl_rdd2022
+    - intl_rescuenet_uav
+  hyperparameters:
+    n_estimators: 120
+    max_depth: 14
+    random_state: 42
+
+image_classification:
+  task: scene_classification
+  baseline_architecture: spectral_texture_rf_classifier
+  deep_architecture: efficientnet_b0
+  classes:
+    - flood
+    - building_damage
+    - road_damage
+    - normal_urban
+  hyperparameters:
+    n_estimators: 120
+    max_depth: 14
+    random_state: 42

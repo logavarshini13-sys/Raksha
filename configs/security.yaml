@@ -1,0 +1,51 @@
+upload_policy:
+  max_file_size_mb: 500
+  allowed_extensions:
+    - .tif
+    - .tiff
+    - .geojson
+    - .json
+    - .csv
+    - .mp4
+    - .mov
+    - .avi
+    - .jpg
+    - .jpeg
+    - .png
+    - .nmea
+    - .txt
+    - .obs
+    - .nav
+    - .rnx
+  require_magic_byte_check: true
+
+rbac:
+  roles:
+    VIEWER:
+      description: Read-only access to maps, evaluations, and approved reports
+      permissions:
+        - read:dashboard
+        - read:regions
+        - read:reports
+    ANALYST:
+      description: Upload data, run satellite/UAV/CV/georef pipelines, trigger agents
+      inherits: VIEWER
+      permissions:
+        - write:datasets
+        - run:inference
+        - run:agents
+        - generate:reports
+    COMMANDER:
+      description: Authorised operational reviewer for emergency recommendations
+      inherits: ANALYST
+      permissions:
+        - approve:recommendations
+        - export:operational_plans
+    ADMIN:
+      description: Full system, region, dataset approval, and user management
+      inherits: COMMANDER
+      permissions:
+        - manage:regions
+        - approve:dataset_downloads
+        - manage:users
+        - manage:settings

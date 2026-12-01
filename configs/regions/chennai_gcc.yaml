@@ -1,0 +1,46 @@
+region:
+  code: chennai_gcc
+  name: Greater Chennai Corporation
+  country: India
+  state: Tamil Nadu
+  city: Chennai
+  crs_storage_epsg: 4326
+  crs_metric_epsg: 32644  # WGS 84 / UTM Zone 44N
+  center:
+    lat: 13.0827
+    lon: 80.2707
+  # Coarse screening bounding box only; replaced by exact MultiPolygon once Phase 2
+  # authoritative GCC boundary GeoJSON is ingested and validated.
+  screening_bbox:
+    min_lon: 80.10
+    min_lat: 12.80
+    max_lon: 80.36
+    max_lat: 13.26
+  boundary_source:
+    name: Greater Chennai Corporation / DataMeet Municipal Spatial Data
+    status: PENDING_AUTHORITATIVE_INGESTION
+    expected_zones: 15
+    expected_wards: 200
+  official_zones:
+    - { zone_no: 1, name: Thiruvottyur }
+    - { zone_no: 2, name: Manali }
+    - { zone_no: 3, name: Madhavaram }
+    - { zone_no: 4, name: Tondiarpet }
+    - { zone_no: 5, name: Royapuram }
+    - { zone_no: 6, name: Thiru-Vi-Ka Nagar }
+    - { zone_no: 7, name: Ambattur }
+    - { zone_no: 8, name: Anna Nagar }
+    - { zone_no: 9, name: Teynampet }
+    - { zone_no: 10, name: Kodambakkam }
+    - { zone_no: 11, name: Valasaravakkam }
+    - { zone_no: 12, name: Alandur }
+    - { zone_no: 13, name: Adyar }
+    - { zone_no: 14, name: Perungudi }
+    - { zone_no: 15, name: Sholinganallur }
+  priority_hazards:
+    - urban_flooding
+    - cyclone_damage
+    - waterlogging
+    - building_damage
+    - road_inaccessibility
+    - critical_infrastructure_isolation
